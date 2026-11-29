@@ -1,0 +1,86 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Tokens are RGB triplets so Tailwind can add opacity. Values match the app (src/theme/palettes.ts). */
+:root {
+  --bg: 250 247 242;
+  --surface: 255 255 255;
+  --surface-muted: 241 236 228;
+  --border: 229 223 211;
+  --text: 27 26 23;
+  --text-secondary: 94 90 82;
+  --primary: 79 70 229;
+  --primary-text: 79 70 229;
+  --on-primary: 255 255 255;
+  --primary-soft: 232 231 251;
+  --shadow: 27 26 23;
+  color-scheme: light;
+}
+
+:root[data-theme='dark'] {
+  --bg: 14 15 20;
+  --surface: 23 25 35;
+  --surface-muted: 31 34 48;
+  --border: 42 45 61;
+  --text: 243 241 236;
+  --text-secondary: 165 162 176;
+  --primary: 139 147 255;
+  --primary-text: 139 147 255;
+  --on-primary: 14 15 20;
+  --primary-soft: 38 42 74;
+  --shadow: 0 0 0;
+  color-scheme: dark;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme='light']) {
+    --bg: 14 15 20;
+    --surface: 23 25 35;
+    --surface-muted: 31 34 48;
+    --border: 42 45 61;
+    --text: 243 241 236;
+    --text-secondary: 165 162 176;
+    --primary: 139 147 255;
+    --primary-text: 139 147 255;
+    --on-primary: 14 15 20;
+    --primary-soft: 38 42 74;
+    --shadow: 0 0 0;
+    color-scheme: dark;
+  }
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  @apply overflow-x-clip bg-bg font-sans text-text antialiased;
+}
+
+h1,
+h2,
+h3 {
+  @apply font-serif font-bold tracking-tight;
+}
+
+:focus-visible {
+  outline: 2px solid rgb(var(--primary-text));
+  outline-offset: 3px;
+  border-radius: 6px;
+}
+
+/* Quote text: serif italic, the same look as the app's quote card. */
+.quote-text {
+  @apply font-serif italic;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  * {
+    animation: none !important;
+    transition: none !important;
+  }
+}
